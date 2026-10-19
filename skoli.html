@@ -12,6 +12,7 @@
       --text-main: #202124;
       --text-muted: #5F6368;
       --border-color: #E0E0E0;
+      --schedule-columns: 210px 124px minmax(0, 1fr) minmax(0, 1.25fr);
 
       /* Blár þema (Línur 1, 3, 5) */
       --blue-main: #1A73E8;
@@ -46,6 +47,8 @@
 
     header {
       display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 16px;
@@ -72,6 +75,7 @@
 
     .nav-actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 12px;
     }
@@ -95,6 +99,7 @@
 
     .filter-bar {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
@@ -130,8 +135,8 @@
 
     .table-header {
       display: grid;
-      grid-template-columns: 240px 170px 1.2fr 1fr;
-      padding: 0 20px 4px 20px;
+      grid-template-columns: var(--schedule-columns);
+      padding: 0 1.5px 4px 8px;
       font-size: 12.5px;
       font-weight: 700;
       color: var(--text-muted);
@@ -139,9 +144,14 @@
       letter-spacing: 0.5px;
     }
 
+    .table-header > div {
+      padding: 0 10px;
+      min-width: 0;
+    }
+
     .child-row {
       display: grid;
-      grid-template-columns: 240px 170px 1.2fr 1fr;
+      grid-template-columns: var(--schedule-columns);
       background: var(--card-bg);
       border-radius: 14px;
       border: 1.5px solid var(--border-color);
@@ -160,13 +170,15 @@
     }
 
     .child-cell {
+      min-width: 0;
       padding: 12px 16px;
       display: flex;
       align-items: center;
     }
 
     .child-name-cell {
-      gap: 12px;
+      gap: 8px;
+      padding: 12px 10px;
       border-right: 1px solid var(--border-color);
     }
 
@@ -196,6 +208,7 @@
       font-size: 17.5px;
       font-weight: 700;
       color: var(--text-main);
+      overflow-wrap: anywhere;
     }
 
     .name-details span {
@@ -205,6 +218,7 @@
     }
 
     .hours-cell {
+      padding: 12px 8px;
       border-right: 1px solid var(--border-color);
       flex-direction: column;
       justify-content: center;
@@ -214,7 +228,7 @@
     }
 
     .hours-badge {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text-main);
     }
@@ -233,7 +247,7 @@
       flex-wrap: wrap;
       gap: 7px;
       align-items: center;
-      padding: 10px 14px;
+      padding: 10px;
       border-right: 1px solid var(--border-color);
     }
 
@@ -243,6 +257,9 @@
     }
 
     .slot-chip {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
       padding: 5px 9px;
       border-radius: 7px;
       font-size: 12.5px;
@@ -285,6 +302,40 @@
       color: #9AA0A6;
       font-size: 13px;
       font-style: italic;
+    }
+
+    @media (max-width: 1000px) {
+      :root {
+        --schedule-columns: 170px 116px minmax(0, 1fr) minmax(0, 1.25fr);
+      }
+
+      body {
+        padding: 12px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .table-header {
+        display: none;
+      }
+
+      .child-row {
+        grid-template-columns: minmax(0, 1fr) 116px;
+      }
+
+      .content-cell {
+        grid-column: 1 / -1;
+        border-right: none;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .content-cell::before {
+        content: attr(data-label);
+        flex-basis: 100%;
+        font-weight: 700;
+        font-size: 12.5px;
+        color: var(--text-muted);
+      }
     }
   </style>
 </head>
@@ -369,7 +420,8 @@
               { time: "12:20–12:50", title: "Matur" },
               { time: "12:50–13:10", title: "Samfélagsgreinar" },
               { time: "13:10–13:50", title: "Upplýsinga- og tæknimennt" },
-              { time: "13:50–14:10", title: "Bekkjarfundur" }
+              { time: "13:50–14:10", title: "Bekkjarfundur" },
+              { time: "14:50–16:00", title: "Fermingarfræðsla", special: true }
             ]
           },
           thu: {
@@ -676,13 +728,14 @@
             hours: "08:20 – 13:40",
             end: "Lýkur 13:40",
             morning: [
-              { time: "08:20–09:40", title: "Bekkur (Lúðvík Talkennsla 09:00)", special: true },
+              { time: "08:20–09:40", title: "Bekkur" },
               { time: "10:00–11:20", title: "Bekkur (Nesti kl. 10)" },
               { time: "11:20–12:00", title: "Þjálfun" }
             ],
             afternoon: [
               { time: "12:00–12:40", title: "Matur & Frímó" },
-              { time: "12:40–13:40", title: "Bekkur" }
+              { time: "12:40–13:40", title: "Bekkur" },
+              { time: "14:00", title: "Talkennsla (Lúðvík)", special: true }
             ]
           },
           thu: {
@@ -772,9 +825,11 @@
 
         const morningCol = document.createElement("div");
         morningCol.className = "child-cell content-cell";
+        morningCol.dataset.label = "Fyrir hádegi";
 
         const afternoonCol = document.createElement("div");
         afternoonCol.className = "child-cell content-cell afternoon-cell";
+        afternoonCol.dataset.label = "Eftir hádegi";
 
         if (activeFilter === 'all') {
           hoursCol.innerHTML = `<span class="hours-badge">08:20 – breytilegt</span><span class="end-badge">Mán – Fös</span>`;
