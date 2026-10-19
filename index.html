@@ -322,7 +322,7 @@
           items.add("Íþróttaföt og takkaskór");
         } else if (titleLower.includes("sund")) {
           items.add("Sundföt, handklæði og sundgleraugu");
-        } else if (titleLower.includes("íþróttir") || titleLower.includes("leikfimi")) {
+        } else if (titleLower.includes("íþróttir") || titleLower.includes("leikfimi") || titleLower.includes("líkamsrækt")) {
           items.add("Íþróttaföt og íþróttaskór");
         }
       });
@@ -336,12 +336,14 @@
         theme: "blue",
         school: [
           { day: "tue", time: "13:10-13:50", title: "Sund" },
+          { day: "tue", time: "14:10-15:10", title: "Líkamsrækt" },
           { day: "wed", time: "10:40-11:20", title: "Íþróttir" },
           { day: "fri", time: "11:20-12:00", title: "Íþróttir" }
         ],
         afterSchool: [
           { day: "mon", time: "16:15-17:30", title: "Sund" },
           { day: "tue", time: "17:00-18:45", title: "Sund" },
+          { day: "wed", time: "14:50-16:00", title: "Fermingarfræðsla" },
           { day: "wed", time: "16:15-17:45", title: "Sund" },
           { day: "thu", time: "16:45-18:15", title: "Sund" }
         ]
@@ -374,9 +376,9 @@
           { day: "thu", time: "08:20-09:00", title: "Sund" }
         ],
         afterSchool: [
-          { day: "tue", time: "16:15-17:00", title: "Sund" },
-          { day: "thu", time: "16:00-16:45", title: "Sund" },
-          { day: "fri", time: "15:00-15:45", title: "Sund" },
+          { day: "mon", time: "15:15-16:15", title: "Sund (B hópur)" },
+          { day: "wed", time: "15:15-16:15", title: "Sund (B hópur)" },
+          { day: "fri", time: "15:45-16:45", title: "Sund (B hópur)" },
           { day: "sat", time: "11:30-12:30", title: "Skák" }
         ]
       },
@@ -430,9 +432,12 @@
           { day: "thu", time: "09:00-09:40", title: "Sund" }
         ],
         afterSchool: [
+          { day: "tue", time: "14:15-15:15", title: "Handbolti" },
           { day: "tue", time: "15:30-16:15", title: "Sund" },
+          { day: "thu", time: "14:00-15:00", title: "Handbolti" },
           { day: "thu", time: "15:15-16:00", title: "Sund" },
-          { day: "sat", time: "10:30-11:30", title: "Skákæfing" }
+          { day: "sat", time: "10:30-11:30", title: "Skákæfing" },
+          { day: "sat", time: "11:00-12:00", title: "Handbolti" }
         ]
       },
       {

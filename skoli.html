@@ -333,12 +333,12 @@
               { time: "08:20–09:20", title: "Enska" },
               { time: "09:20–10:20", title: "Íslenska" },
               { time: "10:40–11:40", title: "Stærðfræði" },
-              { time: "11:40–12:40", title: "Náttúrufræði" }
+              { time: "11:40–12:40", title: "Náttúrugreinar" }
             ],
             afternoon: [
               { time: "12:40–13:10", title: "Matur" },
               { time: "13:10–14:10", title: "Samfélagsgreinar" },
-              { time: "14:10–15:50", title: "Myndmennt (H-1)" }
+              { time: "14:30–15:50", title: "Myndmennt (Hópur 1)" }
             ]
           },
           tue: {
@@ -366,8 +366,9 @@
               { time: "11:40–12:20", title: "Samfélagsgreinar" }
             ],
             afternoon: [
-              { time: "12:20–13:10", title: "Matur / Samfélagsgr." },
-              { time: "13:10–13:50", title: "Tæknimennt" },
+              { time: "12:20–12:50", title: "Matur" },
+              { time: "12:50–13:10", title: "Samfélagsgreinar" },
+              { time: "13:10–13:50", title: "Upplýsinga- og tæknimennt" },
               { time: "13:50–14:10", title: "Bekkjarfundur" }
             ]
           },
@@ -375,7 +376,7 @@
             hours: "08:20 – 13:10",
             end: "Lýkur 13:10",
             morning: [
-              { time: "08:20–09:20", title: "Náttúrufræði" },
+              { time: "08:20–09:20", title: "Náttúrugreinar" },
               { time: "09:20–10:20", title: "Danska" },
               { time: "10:40–11:20", title: "Enska" },
               { time: "11:20–12:40", title: "Vísindasmiðjan" }
@@ -390,7 +391,7 @@
             morning: [
               { time: "08:20–09:20", title: "Íslenska" },
               { time: "09:20–10:20", title: "Stærðfræði" },
-              { time: "10:40–11:20", title: "Bekkjarfundur" },
+              { time: "10:40–11:00", title: "Bekkjarfundur" },
               { time: "11:20–12:00", title: "Íþróttir" },
               { time: "12:00–12:20", title: "Matur" }
             ],
@@ -831,7 +832,7 @@
                 `;
               });
             } else {
-              afternoonCol.innerHTML = `<span class="empty-state">Skóla lokið fyrir hádegi</span>`;
+              afternoonCol.innerHTML = `<span class="empty-state">Engir fleiri tímar</span>`;
             }
           } else {
             hoursCol.innerHTML = `<span class="empty-state">Enginn skóli</span>`;
